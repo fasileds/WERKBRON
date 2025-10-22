@@ -29,11 +29,13 @@ const services = [
 
 export default function Services() {
   return (
-    <section id="services" className="w-full bg-gray-50 py-16 md:py-24">
+    <section id="services" className="w-full bg-[#EBF1F5] mt-[-10px] py-10 md:py-24">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center mb-16">
-          <h2 className="text-3xl md:text-4xl font-bold text-[#2B3759] mb-4">Onze Diensten</h2>
-          <p className="text-gray-600 max-w-3xl mx-auto text-base leading-relaxed">
+          <h2 className="text-2xl md:text-3xl lg:text-4xl font-bold text-[#2B3759] mb-4">
+            Onze Diensten
+          </h2>
+          <p className="text-gray-600 max-w-3xl mx-auto text-sm md:text-base lg:text-lg leading-relaxed">
             Werkbron biedt een mix van digitale recruitment-oplossingen. Of je nu begint met employer branding, je
             wervingsprocces wilt optimaliseren of op zoek bent naar een modern recruitment-platform: wij hebben de tools
             om grote dingen te realiseren.
@@ -43,17 +45,29 @@ export default function Services() {
         {/* Services Grid */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
           {services.map((service) => (
-            <div key={service.number} className="bg-white p-8 rounded-lg shadow-sm hover:shadow-md transition-shadow">
-              <div className="flex items-start gap-4">
-                <div className="flex-shrink-0">
-                  <div className="flex items-center justify-center h-12 w-12 rounded-lg bg-[#E91E63] text-white font-bold text-lg">
+            <div
+              key={service.number}
+              className="bg-white p-4 md:p-6 rounded-xl border border-gray-100"
+              style={{
+                boxShadow:
+                  '0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -2px rgba(0, 0, 0, 0.05)',
+              }}
+            >
+              <div className="flex flex-col">
+                {/* Title block */}
+                <div className="flex items-baseline mb-4">
+                  <span className="text-2xl md:text-4xl font-extrabold text-[#2B3759] mr-2 md:mr-3 leading-none">
                     {service.number}
-                  </div>
+                  </span>
+                  <h3 className="text-xl md:text-3xl font-bold text-[#2B3759] leading-none">
+                    {service.title}
+                  </h3>
                 </div>
-                <div>
-                  <h3 className="text-lg font-bold text-[#2B3759] mb-2">{service.title}</h3>
-                  <p className="text-gray-600 leading-relaxed text-sm">{service.description}</p>
-                </div>
+
+                {/* Description */}
+                <p className="text-gray-700 text-sm md:text-lg leading-relaxed">
+                  {service.description}
+                </p>
               </div>
             </div>
           ))}

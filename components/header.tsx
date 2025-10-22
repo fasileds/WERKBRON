@@ -1,9 +1,10 @@
 "use client"
 
-import { useState } from "react"
+import { useState, useEffect } from "react"
 
 export default function Header() {
   const [isOpen, setIsOpen] = useState(false)
+  const [scrolled, setScrolled] = useState(false)
 
   const scrollToSection = (id: string) => {
     const element = document.getElementById(id)
@@ -11,85 +12,117 @@ export default function Header() {
     setIsOpen(false)
   }
 
+  // Detect scroll
+  useEffect(() => {
+    const handleScroll = () => {
+      if (window.scrollY > 50) {
+        setScrolled(true)
+      } else {
+        setScrolled(false)
+      }
+    }
+    window.addEventListener("scroll", handleScroll)
+    return () => window.removeEventListener("scroll", handleScroll)
+  }, [])
+
   return (
-    <header className="fixed top-0 w-full z-50 bg-white">
-      <div className="flex items-center h-20">
+    <header
+      className={`fixed top-0 w-full z-50 transition-colors duration-300 ${
+        scrolled ? "bg-white" : "bg-transparent"
+      }`}
+    >
+      <div className="flex items-center h-16">
+        {/* Logo */}
         <div
-          className="relative w-48 h-20 bg-[#E91E63] flex items-center justify-start pl-6"
-          style={{
-            clipPath: "polygon(0 0, 100% 0, 85% 100%, 0 100%)",
-          }}
+          className={`relative w-60 h-16 flex items-center justify-start pl-6 transition-colors duration-300 ${
+            scrolled ? "bg-[#E91E63]" : "bg-[#E91E63]"
+          }`}
+          style={{ clipPath: "polygon(0 0, 100% 0, 85% 100%, 0 100%)" }}
         >
-          <div className="flex items-center gap-2">
-            <span className="font-bold text-lg text-white">WERKBRON</span>
-          </div>
+          <span
+            className={`font-bold text-lg transition-colors duration-300 ${
+              scrolled ? "text-gray-700" : "text-white"
+            }`}
+          >
+            WERKBRON
+          </span>
         </div>
 
-        <div className="flex-1 flex justify-end items-center pr-8">
+        {/* Navigation */}
+        <div className="flex-1 flex justify-end items-center gap-8 px-4 md:px-8">
           {/* Desktop Navigation */}
           <nav className="hidden md:flex gap-8">
-            <button
-              onClick={() => scrollToSection("home")}
-              className="text-gray-700 hover:text-[#E91E63] transition-colors font-medium text-sm"
-            >
-              Home
-            </button>
-            <button
-              onClick={() => scrollToSection("services")}
-              className="text-gray-700 hover:text-[#E91E63] transition-colors font-medium text-sm"
-            >
-              Diensten
-            </button>
-            <button
-              onClick={() => scrollToSection("approach")}
-              className="text-gray-700 hover:text-[#E91E63] transition-colors font-medium text-sm"
-            >
-              Ons Services
-            </button>
-            <button
-              onClick={() => scrollToSection("contact")}
-              className="text-gray-700 hover:text-[#E91E63] transition-colors font-medium text-sm"
-            >
-              Contact
-            </button>
+            {["home", "services", "approach", "contact"].map((section) => (
+              <button
+                key={section}
+                onClick={() => scrollToSection(section)}
+                className={`transition-colors duration-300 font-medium text-sm ${
+                  scrolled
+                    ? "text-gray-700 hover:text-[#E91E63]"
+                    : "text-white hover:text-[#E91E63]"
+                }`}
+              >
+                {section === "home"
+                  ? "Home"
+                  : section === "services"
+                  ? "Diensten"
+                  : section === "approach"
+                  ? "Ons Services"
+                  : "Contact"}
+              </button>
+            ))}
           </nav>
 
           {/* Mobile Menu Button */}
-          <button onClick={() => setIsOpen(!isOpen)} className="md:hidden flex flex-col gap-1.5">
-            <div className={`w-6 h-0.5 bg-gray-900 transition-all ${isOpen ? "rotate-45 translate-y-2" : ""}`} />
-            <div className={`w-6 h-0.5 bg-gray-900 transition-all ${isOpen ? "opacity-0" : ""}`} />
-            <div className={`w-6 h-0.5 bg-gray-900 transition-all ${isOpen ? "-rotate-45 -translate-y-2" : ""}`} />
+          <button
+            onClick={() => setIsOpen(!isOpen)}
+            className="md:hidden flex flex-col gap-1.5"
+          >
+            <div
+              className={`w-6 h-0.5 transition-all duration-300 ${
+                scrolled ? "bg-gray-700" : "bg-white"
+              } ${isOpen ? "rotate-45 translate-y-2" : ""}`}
+            />
+            <div
+              className={`w-6 h-0.5 transition-all duration-300 ${
+                scrolled ? "bg-gray-700" : "bg-white"
+              } ${isOpen ? "opacity-0" : ""}`}
+            />
+            <div
+              className={`w-6 h-0.5 transition-all duration-300 ${
+                scrolled ? "bg-gray-700" : "bg-white"
+              } ${isOpen ? "-rotate-45 -translate-y-2" : ""}`}
+            />
           </button>
         </div>
       </div>
 
       {/* Mobile Navigation */}
       {isOpen && (
-        <nav className="md:hidden bg-white border-t border-gray-200 pb-4 flex flex-col gap-3 px-6 py-4">
-          <button
-            onClick={() => scrollToSection("home")}
-            className="text-gray-700 hover:text-[#E91E63] transition-colors font-medium text-left text-sm"
-          >
-            Home
-          </button>
-          <button
-            onClick={() => scrollToSection("services")}
-            className="text-gray-700 hover:text-[#E91E63] transition-colors font-medium text-left text-sm"
-          >
-            Diensten
-          </button>
-          <button
-            onClick={() => scrollToSection("approach")}
-            className="text-gray-700 hover:text-[#E91E63] transition-colors font-medium text-left text-sm"
-          >
-            Ons Services
-          </button>
-          <button
-            onClick={() => scrollToSection("contact")}
-            className="text-gray-700 hover:text-[#E91E63] transition-colors font-medium text-left text-sm"
-          >
-            Contact
-          </button>
+        <nav
+          className={`md:hidden pb-4 flex flex-col gap-3 px-6 py-4 transition-colors duration-300 ${
+            scrolled ? "bg-white" : "bg-black/70 backdrop-blur-md"
+          }`}
+        >
+          {["home", "services", "approach", "contact"].map((section) => (
+            <button
+              key={section}
+              onClick={() => scrollToSection(section)}
+              className={`transition-colors duration-300 font-medium text-left text-sm ${
+                scrolled
+                  ? "text-gray-700 hover:text-[#E91E63]"
+                  : "text-white hover:text-[#E91E63]"
+              }`}
+            >
+              {section === "home"
+                ? "Home"
+                : section === "services"
+                ? "Diensten"
+                : section === "approach"
+                ? "Ons Services"
+                : "Contact"}
+            </button>
+          ))}
         </nav>
       )}
     </header>
